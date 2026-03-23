@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock } from 'lucide-react';
 import { authService } from '../services/auth';
+import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { setSession } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -27,8 +29,10 @@ export default function LoginPage() {
     setNeedsValidation(false);
 
     try {
-      await authService.login(formData);
-      // Login successful, auth_token is saved, navigate to test success page
+      const data = await authService.login(formData);
+      if (data?.user && data?.token) {
+        setSession(data.user, data.token);
+      }
       navigate('/test-success');
     } catch (err) {
       const errorMsg = err.message || 'Login failed. Please check your credentials.';

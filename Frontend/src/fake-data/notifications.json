@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "title": "New booking request from Ahmed",
+    "type": "info",
+    "isRead": false,
+    "time": "2 min ago"
+  },
+  {
+    "id": 2,
+    "title": "Invoice INV-204 is now overdue",
+    "type": "warning",
+    "isRead": true,
+    "time": "30 min ago"
+  },
+  {
+    "id": 3,
+    "title": "Payment received for booking #BK-991",
+    "type": "success",
+    "isRead": true,
+    "time": "1 hour ago"
+  },
+  {
+    "id": 4,
+    "title": "Vehicle maintenance alert: Tesla Model 3",
+    "type": "error",
+    "isRead": true,
+    "time": "Today"
+  }
+]
+

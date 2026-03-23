@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { MailCheck } from 'lucide-react';
 import { authService } from '../services/auth';
+import { useAuth } from '../context/AuthContext';
 
 export default function ValidateEmailPage() {
   const navigate = useNavigate();
+  const { setSession } = useAuth();
   const location = useLocation();
   const [otp, setOtp] = useState('');
   const [error, setError] = useState(null);
@@ -39,8 +41,10 @@ export default function ValidateEmailPage() {
     setError(null);
 
     try {
-      await authService.validateEmail(otpCode);
-      // Validation successful, navigate to test success page
+      const data = await authService.validateEmail(otpCode);
+      if (data?.user && data?.token) {
+        setSession(data.user, data.token);
+      }
       navigate('/test-success');
     } catch (err) {
       setError(err.message || 'Verification failed. Please check your code and try again.');
