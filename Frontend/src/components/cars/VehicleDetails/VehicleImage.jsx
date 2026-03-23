@@ -4,7 +4,7 @@ export default function VehicleImage({ image }) {
       <img
         src={image}
         alt="vehicle"
-        className="w-full rounded-xl object-cover"
+        className="h-[360px] w-full rounded-xl object-cover md:h-[420px]"
       />
     </div>
   );

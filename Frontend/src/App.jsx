@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import VehicleCatalogPage from "./pages/VehicleCatalogPage";
 import VehicleDetails from './pages/VehicleDetailsPage';
+import ReservationPage from "./components/reservation/Reservation";
 
 // Auth Pages
 import LoginPage from './pages/LoginPage';
@@ -24,6 +25,7 @@ export default function App() {
         {/* App Routes */}
         <Route path="/VehicleCatalogPage" element={<VehicleCatalogPage />} />
         <Route path="/VehicleDetail/:id" element={<VehicleDetails />} />
+        <Route path="/reservation" element={<ReservationPage />} />
         
         {/* Default route */}
         <Route path="/" element={<Navigate to="/register" replace />} />

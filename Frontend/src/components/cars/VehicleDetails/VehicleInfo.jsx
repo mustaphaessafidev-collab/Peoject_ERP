@@ -4,9 +4,15 @@ export default function VehicleInfo({ vehicle }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="mb-6">
+        <p className="mb-2 inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-600">
+          Premium Selection
+        </p>
         <h2 className="text-2xl font-bold text-slate-800">
-          {vehicle.name}
+          {vehicle.brand} {vehicle.name}
         </h2>
+        <p className="mt-1 text-sm text-slate-500">
+          Available at {vehicle.agency} ({vehicle.city})
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 text-sm">

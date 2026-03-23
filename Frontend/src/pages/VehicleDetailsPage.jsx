@@ -3,7 +3,8 @@ import vehiclesDB from "../fake-data/vehicules-api.json";
 import VehicleImage from "../components/cars/VehicleDetails/VehicleImage";
 import VehicleInfo from "../components/cars/VehicleDetails/VehicleInfo";
 import VehicleSpecifications from "../components/cars/VehicleDetails/VehicleSpecifications";
-//import BookingCard from "../components/cars/VehicleDetails/BookingCard";
+import BookingCard from "../components/cars/VehicleDetails/BookingCard";
+import RelatedVehicles from "../components/cars/VehicleDetails/RelatedVehicles";
 import Navbar from "../layout/Navbar";
 
 export default function VehicleDetails() {
@@ -44,10 +45,15 @@ export default function VehicleDetails() {
     <>
       <Navbar />
 
-      <section className="bg-slate-50 px-4 py-6 md:px-6 lg:px-8">
+      <section className="bg-slate-100 px-4 py-6 md:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <h1 className="mb-6 text-2xl font-bold text-slate-800">
-            Détails du véhicule
+          <div className="mb-4 text-xs text-slate-400">
+            Home / Luxury Sedans /{" "}
+            <span className="text-slate-600">{vehicle.name}</span>
+          </div>
+
+          <h1 className="mb-6 text-xl font-bold text-slate-800 md:text-2xl">
+            Vehicle Details & Booking
           </h1>
 
           <div className="grid gap-6 lg:grid-cols-3">
@@ -58,7 +64,14 @@ export default function VehicleDetails() {
             </div>
 
             <div className="lg:col-span-1">
+              <div className="lg:sticky lg:top-6">
+                <BookingCard vehicle={vehicle} />
+              </div>
             </div>
+          </div>
+
+          <div className="mt-8">
+            <RelatedVehicles currentVehicle={vehicle} />
           </div>
         </div>
       </section>

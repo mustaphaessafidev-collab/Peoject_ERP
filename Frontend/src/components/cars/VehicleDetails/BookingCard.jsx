@@ -64,8 +64,8 @@ export default function BookingCard({ vehicle }) {
       totalPrice,
     };
 
-    navigate("/booking-review", {
-      state: bookingData,
+    navigate("/reservation", {
+      state: { bookingData },
     });
   };
 
