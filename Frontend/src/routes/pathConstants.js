@@ -7,7 +7,6 @@ export const ROUTE_PATHS = {
   LOGIN: "/login",
   REGISTER: "/register",
   VALIDATE_EMAIL: "/validate-email",
-  TEST_SUCCESS: "/test-success",
   CATALOG: "/VehicleCatalogPage",
   /** React Router segment (param route) */
   VEHICLE_DETAIL_PATTERN: "/VehicleDetail/:id",

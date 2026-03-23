@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock } from 'lucide-react';
 import { authService } from '../services/auth';
 import { useAuth } from '../context/AuthContext';
+import { ROUTE_PATHS } from '../routes/pathConstants';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ export default function LoginPage() {
       if (data?.user && data?.token) {
         setSession(data.user, data.token);
       }
-      navigate('/test-success');
+      navigate(ROUTE_PATHS.CATALOG, { replace: true });
     } catch (err) {
       const errorMsg = err.message || 'Login failed. Please check your credentials.';
       setError(errorMsg);

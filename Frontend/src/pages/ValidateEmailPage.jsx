@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { MailCheck } from 'lucide-react';
 import { authService } from '../services/auth';
 import { useAuth } from '../context/AuthContext';
+import { ROUTE_PATHS } from '../routes/pathConstants';
 
 export default function ValidateEmailPage() {
   const navigate = useNavigate();
@@ -45,7 +46,7 @@ export default function ValidateEmailPage() {
       if (data?.user && data?.token) {
         setSession(data.user, data.token);
       }
-      navigate('/test-success');
+      navigate(ROUTE_PATHS.CATALOG, { replace: true });
     } catch (err) {
       setError(err.message || 'Verification failed. Please check your code and try again.');
     } finally {

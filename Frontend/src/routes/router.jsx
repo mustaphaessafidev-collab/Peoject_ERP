@@ -3,7 +3,6 @@ import { createBrowserRouter } from "react-router-dom";
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
 import ValidateEmailPage from "../pages/ValidateEmailPage";
-import TestLoggedPage from "../pages/TestLoggedPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import GuestOnlyRoute from "../components/auth/GuestOnlyRoute";
 import RequireAuth from "../components/auth/RequireAuth";
@@ -58,7 +57,6 @@ export const routeDefinitions = [
       </GuestOnlyRoute>
     ),
   },
-  { id: "TEST_SUCCESS", path: ROUTE_PATHS.TEST_SUCCESS, element: <TestLoggedPage /> },
 
   {
     id: "CATALOG",
