@@ -1,6 +1,9 @@
+import path from "path";
 import dotenv from "dotenv";
 
-dotenv.config({ path: "prisma/.env" });
+const authRoot = path.resolve(__dirname, "../..");
+dotenv.config({ path: path.join(authRoot, ".env") });
+dotenv.config({ path: path.join(authRoot, "prisma", ".env"), override: true });
 
 const toBoolean = (value: string | undefined, defaultValue: boolean) => {
   return value?.toLowerCase() === "true" ? true : value?.toLowerCase() === "false" ? false : defaultValue;

@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import { authRepository } from "../repositories/auth.repository";
 import { send as sendMail, isMailConfigured } from "./mail.service";
-import { toUserResponse } from "../models";
+import { toAuthUserResponse } from "../models";
 import { env } from "../config/env";
 import {
   registerSchema,
@@ -93,7 +93,7 @@ export const authService = {
       template: { type: "welcome", nomComplet: user.nom_complet },
     });
     const jwt = signToken(user.id, user.email);
-    return { message: "Email validated successfully", user: toUserResponse(user), token: jwt };
+    return { message: "Email validated successfully", user: toAuthUserResponse(user), token: jwt };
   },
 
   async login(payload: unknown) {
@@ -104,7 +104,7 @@ export const authService = {
     const ok = await comparePassword(data.password, user.password);
     if (!ok) throw new Error("Invalid email or password");
     const token = signToken(user.id, user.email);
-    return { user: toUserResponse(user), token };
+    return { user: toAuthUserResponse(user), token };
   },
 
   async forgotPassword(payload: unknown) {
